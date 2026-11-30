@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NuvemPlay Studio</title>
+<style>
+:root{--bg:#ecebfa;--panel:#f6f5ff;--text:#17203a;--dim:#5a607a;--line:#c9cbe6;--accent:#3b4a9f;--on:#fff;--field:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111320;--panel:#1a1c2b;--text:#e3e2f3;--dim:#b9bcd4;--line:#33364d;--accent:#bbc3ff;--on:#16236b;--field:#232638}}
+:root[data-theme="dark"]{--bg:#111320;--panel:#1a1c2b;--text:#e3e2f3;--dim:#b9bcd4;--line:#33364d;--accent:#bbc3ff;--on:#16236b;--field:#232638}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:18px 16px 4px;max-width:1040px;margin:0 auto}
+h1{margin:0;font-size:22px}header p{margin:2px 0 0;color:var(--dim)}
+main{display:grid;gap:14px;padding:12px 16px 28px;max-width:1040px;margin:0 auto}
+@media(min-width:820px){main{grid-template-columns:1.1fr .9fr;align-items:start}.wide{grid-column:1/-1}}
+section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
+h2{margin:0 0 12px;font-size:16px}
+label{display:block;font-size:13px;color:var(--dim);margin:12px 0 4px}label:first-of-type{margin-top:0}
+input,select,textarea,button{font:inherit;color:var(--text)}
+input[type=text],input[type=number],select,textarea{width:100%;padding:10px 12px;background:var(--field);border:1px solid var(--line);border-radius:10px}
+textarea{resize:vertical;min-height:84px}
+input[type=color]{width:56px;height:40px;padding:2px;background:var(--field);border:1px solid var(--line);border-radius:10px}
+.row{display:flex;gap:10px;align-items:flex-end}.row>*{flex:1;min-width:0}.row>.fit{flex:0 0 auto}
+button{cursor:pointer;border:1px solid var(--line);background:var(--field);padding:10px 14px;border-radius:10px}
+button.main{background:var(--accent);color:var(--on);border-color:transparent;font-weight:600}
+button.small{padding:6px 10px;font-size:13px}
+.msg{font-size:13px;margin-top:6px;min-height:18px;color:var(--dim)}.msg.err{color:#e5484d}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin-top:12px}
+.img{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--field)}
+.img.on{outline:2px solid var(--accent)}
+.img img{display:block;width:100%;aspect-ratio:1;object-fit:cover;cursor:pointer}
+.img div{display:flex;justify-content:space-between;align-items:center;padding:4px 6px;font-size:12px;gap:4px}
+.img code{font-weight:700}.img button{padding:2px 6px;font-size:12px}
+.empty{color:var(--dim);font-size:13px;margin-top:10px}
+.phone{max-width:360px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:26px 26px 0 0;padding:10px 16px 18px;box-shadow:0 -6px 24px #0003}
+.grip{width:40px;height:4px;border-radius:2px;background:var(--dim);opacity:.6;margin:0 auto 12px}
+.cover{aspect-ratio:16/9;border-radius:14px;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:10px;color:#fff;font-weight:700;text-shadow:0 1px 4px #0008}
+.cat{margin:14px 0 0;font-size:13px;font-weight:600;color:var(--accent)}
+.pt{margin:0;font-size:20px;font-weight:700}.ps{color:var(--dim);font-size:13px;margin:2px 0 0}
+.pd{margin:10px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.play{display:flex;gap:8px;margin-top:16px}.play .go{flex:1;text-align:center;padding:14px;border-radius:14px;font-weight:700}
+.play .fav{width:50px;display:grid;place-items:center;border:1px solid var(--line);border-radius:14px;font-size:20px}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;min-height:120px}
+</style>
+</head>
+<body>
+<header><h1>☁️ NuvemPlay Studio</h1><p>Personalize a página do seu jogo e use imagens pelo ID.</p></header>
+<main>
+<div>
+<section>
+<h2>Seu jogo</h2>
+<label for="name">Nome</label><input id="name" type="text" maxlength="40">
+<label for="desc">Descrição</label><textarea id="desc" maxlength="300"></textarea>
+<div class="row">
+<div><label for="cat">Categoria</label><select id="cat"><option>Roleplay</option><option>Aventura</option><option>Simulação</option><option>Obstáculos</option><option>Corrida</option></select></div>
+<div><label for="max">Máx. de jogadores</label><input id="max" type="number" min="1" max="100"></div>
+<div class="fit"><label for="color">Cor</label><input id="color" type="color"></div>
+</div>
+<label for="imgId">ID da imagem de capa</label>
+<div class="row"><input id="imgId" type="text" inputmode="numeric" placeholder="ex.: 4821937"><button class="fit" id="clearId" type="button">Limpar</button></div>
+<div class="msg" id="idMsg"></div>
+</section>
+</div>
+<div>
+<section>
+<h2>Prévia</h2>
+<div class="phone"><div class="grip"></div>
+<div class="cover" id="pCover"><span id="pBadge"></span></div>
+<p class="cat" id="pCat"></p><p class="pt" id="pTitle"></p><p class="ps" id="pStats"></p><p class="pd" id="pDesc"></p>
+<div class="play"><div class="go" id="pGo">▶ Jogar</div><div class="fav">☆</div></div>
+</div>
+</section>
+</div>
+<section class="wide">
+<h2>Biblioteca de imagens</h2>
+<p class="ps" style="margin:0 0 10px">Envie uma imagem e ela recebe um ID. Digite esse ID na capa do jogo ou toque na imagem para usá-la.</p>
+<div class="row"><input id="file" type="file" accept="image/*"><button class="fit main" id="up" type="button">Enviar imagem</button></div>
+<div class="msg" id="upMsg"></div>
+<div class="lib" id="lib"></div><div class="empty" id="libEmpty">Nenhuma imagem ainda.</div>
+</section>
+<section class="wide">
+<h2>Pacote do jogo</h2>
+<p class="ps" style="margin:0 0 10px">Copie o pacote (configurações + imagem de capa) para guardar ou levar a outro navegador. Cole um pacote e toque em Importar para restaurar.</p>
+<textarea id="pack" class="mono" spellcheck="false"></textarea>
+<div class="row" style="margin-top:10px"><button class="main" id="copy" type="button">Copiar pacote</button><button id="imp" type="button">Importar</button></div>
+<div class="msg" id="packMsg"></div>
+</section>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var KEY="nuvemplay-studio-game", DB="nuvemplay-studio", mem={}, db=null;
+var cfg={name:"Meu jogo",desc:"Descreva o seu jogo aqui.",cat:"Aventura",max:20,color:"#3b4a9f",imgId:""};
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)for(var k in cfg)if(k in s)cfg[k]=s[k]}catch(e){}
+
+function openDb(){return new Promise(function(ok){
+ try{var r=indexedDB.open(DB,1);
+ r.onupgradeneeded=function(){r.result.createObjectStore("img",{keyPath:"id"})};
+ r.onsuccess=function(){db=r.result;ok()};r.onerror=function(){ok()}}catch(e){ok()}})}
+function tx(mode,fn){return new Promise(function(ok){
+ if(!db){ok(fn(null));return}
+ try{var t=db.transaction("img",mode),st=t.objectStore("img"),out=fn(st);
+ t.oncomplete=function(){ok(out&&out.result!==undefined?out.result:out)};t.onerror=function(){ok(null)}}catch(e){ok(null)}})}
+function putImg(o){if(!db){mem[o.id]=o;return Promise.resolve()}return tx("readwrite",function(s){s.put(o)})}
+function delImg(id){if(!db){delete mem[id];return Promise.resolve()}return tx("readwrite",function(s){s.delete(id)})}
+function getImg(id){if(!db)return Promise.resolve(mem[id]||null);return tx("readonly",function(s){return s.get(id)})}
+function allImg(){if(!db)return Promise.resolve(Object.keys(mem).map(function(k){return mem[k]}));return tx("readonly",function(s){return s.getAll()})}
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch(e){}}
+function contrast(hex){var n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return (r*299+g*587+b*114)/1000>150?"#17203a":"#ffffff"}
+
+function render(){
+ $("pTitle").textContent=cfg.name||"Sem nome";
+ $("pCat").textContent=cfg.cat;
+ $("pStats").textContent="👍 --%    👤 até "+cfg.max;
+ $("pDesc").textContent=cfg.desc;
+ var go=$("pGo");go.style.background=cfg.color;go.style.color=contrast(cfg.color);
+ var c=$("pCover");
+ c.style.backgroundImage="linear-gradient(135deg,"+cfg.color+",#0006)";
+ $("pBadge").textContent=cfg.name;
+ if(cfg.imgId)getImg(Number(cfg.imgId)).then(function(o){
+  var m=$("idMsg");
+  if(o){c.style.backgroundImage="url("+o.data+")";$("pBadge").textContent="";m.className="msg";m.textContent="Imagem "+cfg.imgId+" em uso na capa."}
+  else{m.className="msg err";m.textContent="Nenhuma imagem com o ID "+cfg.imgId+"."}
+  mark()});
+ else{$("idMsg").className="msg";$("idMsg").textContent="Sem imagem: a capa usa a cor do jogo.";mark()}
+ pack();
+}
+function mark(){[].forEach.call(document.querySelectorAll(".img"),function(e){e.classList.toggle("on",e.dataset.id===String(cfg.imgId))})}
+
+function lib(){allImg().then(function(list){
+ list=(list||[]).sort(function(a,b){return b.at-a.at});
+ var box=$("lib");box.innerHTML="";$("libEmpty").style.display=list.length?"none":"block";
+ list.forEach(function(o){
+  var d=document.createElement("div");d.className="img";d.dataset.id=o.id;
+  var im=document.createElement("img");im.src=o.data;im.alt="Imagem "+o.id;
+  im.onclick=function(){cfg.imgId=String(o.id);$("imgId").value=cfg.imgId;save();render()};
+  var f=document.createElement("div"),code=document.createElement("code");code.textContent=o.id;
+  var x=document.createElement("button");x.type="button";x.textContent="Excluir";x.setAttribute("aria-label","Excluir imagem "+o.id);
+  x.onclick=function(){delImg(o.id).then(function(){lib();render()})};
+  f.appendChild(code);f.appendChild(x);d.appendChild(im);d.appendChild(f);box.appendChild(d)});
+ mark()})}
+
+function newId(){return allImg().then(function(l){var used={};(l||[]).forEach(function(o){used[o.id]=1});
+ var id;do{id=1000000+Math.floor(Math.random()*9000000)}while(used[id]);return id})}
+function shrink(file){return new Promise(function(ok,bad){
+ var u=URL.createObjectURL(file),i=new Image();
+ i.onload=function(){var r=Math.min(1,720/Math.max(i.width,i.height)),c=document.createElement("canvas");
+  c.width=Math.round(i.width*r);c.height=Math.round(i.height*r);c.getContext("2d").drawImage(i,0,0,c.width,c.height);
+  URL.revokeObjectURL(u);ok(c.toDataURL(file.type==="image/png"?"image/png":"image/jpeg",.85))};
+ i.onerror=function(){URL.revokeObjectURL(u);bad()};i.src=u})}
+$("up").onclick=function(){
+ var f=$("file").files[0],m=$("upMsg");m.className="msg";
+ if(!f){m.className="msg err";m.textContent="Escolha uma imagem primeiro.";return}
+ if(f.size>8*1024*1024){m.className="msg err";m.textContent="A imagem passa de 8 MB.";return}
+ shrink(f).then(function(data){return newId().then(function(id){return putImg({id:id,data:data,at:Date.now()}).then(function(){return id})})})
+ .then(function(id){m.textContent="Imagem enviada. ID: "+id;$("file").value="";cfg.imgId=String(id);$("imgId").value=cfg.imgId;save();lib();render()})
+ .catch(function(){m.className="msg err";m.textContent="Não foi possível ler essa imagem."})};
+
+function bind(id,key,num){$(id).addEventListener("input",function(){var v=$(id).value;
+ if(num){v=Math.max(1,Math.min(100,parseInt(v,10)||1))}
+ if(key==="imgId")v=v.replace(/\D/g,"");
+ cfg[key]=v;save();render()})}
+bind("name","name");bind("desc","desc");bind("cat","cat");bind("max","max",true);bind("color","color");bind("imgId","imgId");
+$("clearId").onclick=function(){cfg.imgId="";$("imgId").value="";save();render()};
+
+function pack(){getImg(Number(cfg.imgId)).then(function(o){
+ var p={app:"nuvemplay-studio",game:cfg};if(o)p.image={id:o.id,data:o.data};
+ $("pack").value=JSON.stringify(p)})}
+$("copy").onclick=function(){var t=$("pack"),m=$("packMsg");t.select();
+ var done=function(){m.className="msg";m.textContent="Pacote copiado."};
+ var fail=function(){m.className="msg";m.textContent="Selecione o texto e copie manualmente."};
+ try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.value).then(done,fail);else if(document.execCommand("copy"))done();else fail()}catch(e){fail()}};
+$("imp").onclick=function(){var m=$("packMsg");
+ try{var p=JSON.parse($("pack").value);if(p.app!=="nuvemplay-studio"||!p.game)throw 0;
+  for(var k in cfg)if(k in p.game)cfg[k]=String(p.game[k]);
+  cfg.max=Math.max(1,Math.min(100,parseInt(cfg.max,10)||20));
+  var go=function(){fill();save();lib();render();m.className="msg";m.textContent="Pacote importado."};
+  if(p.image&&typeof p.image.data==="string"&&p.image.data.indexOf("data:image/")===0)putImg({id:Number(p.image.id),data:p.image.data,at:Date.now()}).then(go);else go()}
+ catch(e){m.className="msg err";m.textContent="Esse texto não é um pacote válido."}};
+
+function fill(){$("name").value=cfg.name;$("desc").value=cfg.desc;$("cat").value=cfg.cat;$("max").value=cfg.max;$("color").value=cfg.color;$("imgId").value=cfg.imgId}
+openDb().then(function(){fill();lib();render()});
+})();
+</script>
+</body>
+</html>
